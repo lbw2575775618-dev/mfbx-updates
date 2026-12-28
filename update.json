@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "app": "mfbx",
+  "name": "美发素材投递箱",
+  "version": "1.6.1",
+  "published_at": "2026-12-28T14:36:56+08:00",
+  "notes": "1. 新增软件内自动更新：管理页「软件更新」配置 update.json 地址并保存后，启动时自动检查并弹托盘通知；支持一键下载、文件大小与 SHA256 校验、备份旧版 exe、自动替换并重启（替换或启动失败自动回滚）。\n2. 新增发布脚本 tools\\publish_update.py：打包后一键生成 releases\\update.json 与版本化 exe，上传到任意静态空间即可作为更新源；新增 docs\\自动更新发布指南.md。\n3. 管理接口新增 GET /api/admin/update/check、POST /api/admin/update/download、POST /api/admin/update/apply；任务接收中禁止重启安装，源码模式仅支持检查/下载。\n4. 管理页新增「软件更新」卡片，托盘右键新增「检查更新…」；设置新增 update_manifest_url / auto_check_update，并兼容旧 settings.json。",
+  "url": "https://gh-proxy.com/https://github.com/lbw2575775618-dev/mfbx-updates/releases/download/v1.6.1/mfbx_v1.6.1.exe",
+  "sha256": "446490ed5e52f7ff90b4a4c656c4ee39ab13149e9445571cd9b543ed3f3d7400",
+  "size": 75384399
+}
