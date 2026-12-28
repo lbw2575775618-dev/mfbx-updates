@@ -1,0 +1,35 @@
+name: Publish update asset
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-release.yml'
+      - 'release/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download staged release exe
+        run: |
+          mkdir -p site
+          curl -fL --retry 3 --retry-delay 5 --max-time 600 \
+            -o site/mfbx_v1.6.1.exe \
+            "https://aka.doubaocdn.com/s/jexKiN9PPf"
+          echo "446490ed5e52f7ff90b4a4c656c4ee39ab13149e9445571cd9b543ed3f3d7400  site/mfbx_v1.6.1.exe" | sha256sum -c -
+
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.6.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create v1.6.1 --repo "$GITHUB_REPOSITORY" --title "美发素材投递箱 v1.6.1" --notes "自动更新静态发布：mfbx_v1.6.1.exe"
+          gh release upload v1.6.1 site/mfbx_v1.6.1.exe --repo "$GITHUB_REPOSITORY" --clobber
